@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artilharia do Exército | O Braço Forte da Defesa</title>
+    <style>
+        /* Reset e Estilos Gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --verde-militar: #2b331f;
+            --verde-escuro: #1a2012;
+            --dourado: #c5a059;
+            --cinza-claro: #f4f4f4;
+            --texto-escuro: #222222;
+        }
+
+        body {
+            background-color: var(--cinza-claro);
+            color: var(--texto-escuro);
+            line-height: 1.6;
+        }
+
+        /* Cabeçalho e Navegação */
+        header {
+            background-color: var(--verde-escuro);
+            color: white;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--dourado);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: var(--dourado);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--dourado);
+        }
+
+        /* Banner Principal (Hero) */
+        .hero {
+            background: linear-gradient(rgba(26, 32, 18, 0.8), rgba(26, 32, 18, 0.8)), 
+                        url('imagens/hero-artilharia.svg') center/cover;
+            height: 85vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+            color: #e0e0e0;
+        }
+
+        .btn {
+            background-color: var(--dourado);
+            color: var(--verde-escuro);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            transition: background 0.3s, transform 0.2s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #d8b46c;
+            transform: scale(1.05);
+        }
+
+        /* Seções */
+        section {
+            padding: 60px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--verde-escuro);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--dourado);
+            margin: 10px auto 0;
+        }
+
+        /* Motivação e Valores */
+        .motivacao-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .card-motivacao {
+            background: white;
+            padding: 30px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--verde-militar);
+            transition: transform 0.3s;
+        }
+
+        .card-motivacao:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-motivacao h3 {
+            color: var(--verde-militar);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .quote-box {
+            background-color: var(--verde-militar);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 40px;
+            border-radius: 6px;
+            border: 2px solid var(--dourado);
+        }
+
+        .quote-box blockquote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        /* Galeria de Fotos */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .foto-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+            height: 250px;
+        }
+
+        .foto-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .foto-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .foto-legenda {
+            position: absolute;
+            bottom: 0;
+            background: rgba(26, 32, 18, 0.85);
+            color: white;
+            width: 100%;
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            border-top: 2px solid var(--dourado);
+        }
+
+        /* Rodapé */
+        footer {
+            background-color: var(--verde-escuro);
+            color: #cccccc;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 3px solid var(--dourado);
+        }
+
+        footer span {
+            color: var(--dourado);
+            font-weight: bold;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            nav ul { display: none; } /* Menu simplificado para mobile */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Cabeçalho -->
+    <header>
+        <div class="logo">⚔️ Artilharia Brasil</div>
+        <nav>
+            <ul>
+                <li><a href="#inicio">Início</a></li>
+                <li><a href="#motivacao">Espírito de Corpo</a></li>
+                <li><a href="#galeria">Operações</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Banner Principal -->
+    <section id="inicio" class="hero">
+        <h1>A Última Razão dos Reis</h1>
+        <p>Precisão, potência de fogo e disciplina inabalável. Onde a Artilharia apoia, a vitória é garantida.</p>
+        <a href="#motivacao" class="btn">Conheça Nossa Missão</a>
+    </section>
+
+    <!-- Seção de Motivação -->
+    <section id="motivacao">
+        <h2 class="section-title">Motivação e Espírito de Corpo</h2>
+        
+        <div class="motivacao-grid">
+            <div class="card-motivacao">
+                <h3>🎯 Precisão Absoluta</h3>
+                <p>Cada cálculo, cada coordenada e cada disparo exige concentração máxima. Na Artilharia, o erro não é uma opção; a excelência técnica salva vidas na linha de frente.</p>
+            </div>
+
+            <div class="card-motivacao">
+                <h3>🔥 Potência e Resiliência</h3>
+                <p>Sob sol escaldante ou chuva torrencial, a guarnição trabalha como uma engrenagem perfeita. A força do grupo supera qualquer cansaço físico ou mental.</p>
+            </div>
+
+            <div class="card-motivacao">
+                <h3>🛡️ O Escudo da Infantaria</h3>
+                <p>Somos os olhos e o trovão que abrem caminho para o avanço das tropas. Nossa missão é neutralizar ameaças antes mesmo que elas alcancem nossos irmãos de armas.</p>
+            </div>
+        </div>
+
+        <!-- Gerador de Frases Motivacionais -->
+        <div class="quote-box">
+            <blockquote id="frase-motivacional">"A Artilharia não conquista o terreno, mas torna impossível ao inimigo permanecer nele."</blockquote>
+            <button class="btn" onclick="novaFrase()">Nova Frase de Combate</button>
+        </div>
+    </section>
+
+    <!-- Galeria de Fotos -->
+    <section id="galeria">
+        <h2 class="section-title">Poder de Fogo em Ação</h2>
+        <div class="galeria-grid">
+            <div class="foto-item">
+                <img src="imagens/blindado.svg" alt="Blindado em operação">
+                <div class="foto-legenda">Artilharia Autopropulsada em deslocamento tático</div>
+            </div>
+
+            <div class="foto-item">
+                <img src="imagens/treinamento.svg" alt="Militares em treinamento">
+                <div class="foto-legenda">Prontidão operacional e adestramento contínuo</div>
+            </div>
+
+            <div class="foto-item">
+                <img src="imagens/canone.svg" alt="Equipamento militar">
+                <div class="foto-legenda">Tecnologia e coordenação de tiro de longo alcance</div>
+            </div>
+
+            <div class="foto-item">
+                <img src="imagens/vigilancia.svg" alt="Operação noturna">
+                <div class="foto-legenda">Vigilância permanente: dia e noite pela pátria</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <p><span>ARTILHARIA DO EXÉRCITO</span> — "Ultima Ratio Regum"</p>

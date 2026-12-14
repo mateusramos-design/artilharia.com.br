@@ -1,2 +1,3 @@
-# artilharia.com.br
-file:///C:/Users/Cliente/Downloads/artilharia.com.br/index.html
+# Artilharia do Exército
+
+Site estático publicado pelo GitHub Pages. Cada atualização enviada à branch `main` inicia o deploy automático configurado em `.github/workflows/pages.yml`.
